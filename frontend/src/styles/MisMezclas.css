@@ -1,0 +1,150 @@
+.mis-mezclas-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e1e3e6 0%, #c0c6cf 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 40px);
+}
+
+.mis-mezclas-title {
+  text-align: center;
+  color: #2d3748;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #131313 0%, #020202 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mezcla-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.mezcla-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.mezcla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mezcla-nombre {
+  margin: 0;
+  color: #2d3748;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.delete-button {
+  background: #fed7d7;
+  border: 1px solid #feb2b2;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #c53030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  max-width: 50px;
+  justify-content: right;
+}
+
+.delete-button:hover {
+  background: #fc8181;
+  border-color: #f56565;
+  transform: scale(1.05);
+  color: white;
+}
+
+.delete-button:active {
+  transform: scale(0.98);
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.1rem;
+  color: #718096;
+}
+
+.no-mezclas {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f7fafc;
+  border-radius: 12px;
+  border: 2px dashed #cbd5e0;
+}
+
+.no-mezclas p {
+  color: #718096;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .mis-mezclas-container {
+    padding: 15px;
+  }
+  
+  .mis-mezclas-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .mezcla-header {
+    padding: 12px 15px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  
+  .mezcla-nombre {
+    font-size: 1.1rem;
+  }
+  
+  .delete-button {
+    align-self: flex-end;
+    padding: 6px 10px;
+    min-width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+}
+
+/* Animation for card removal */
+.mezcla-card.removing {
+  animation: slideOut 0.3s ease-in-out forwards;
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
